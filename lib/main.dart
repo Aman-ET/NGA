@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:nga/view/screens/auth/loginscreen.dart';
+import 'package:nga/view/screens/home/home_screen.dart';
 
 
 void main() {
@@ -13,7 +14,9 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      home: const LoginScreen(),
+      debugShowCheckedModeBanner: false,
+      // home: const LoginScreen(),
+      home: const HomeScreen(),
     );
   }
 }
