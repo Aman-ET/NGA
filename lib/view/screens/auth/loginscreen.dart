@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:nga/view/theme/appcolors.dart';
+import 'package:nga/core/theme/app_colors.dart';
 import 'package:nga/view/widgets/custombutton.dart';
 import 'package:nga/view/widgets/customtextfield.dart';
 

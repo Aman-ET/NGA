@@ -1,9 +1,9 @@
-
 import 'package:flutter/material.dart';
-import 'package:nga/view/theme/appcolors.dart';
+import 'package:nga/core/theme/app_colors.dart';
+import 'package:nga/core/theme/app_spacing.dart';
+import 'package:nga/core/theme/app_text_styles.dart';
 
 class HomeHeader extends StatelessWidget {
-
   // Dynamic user information
   final String userName;
 
@@ -21,32 +21,21 @@ class HomeHeader extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-
         // Welcome text and username
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-
               const Text(
                 'Welcome Back',
-                style: TextStyle(
-                  fontSize: 28,
-                  fontWeight: FontWeight.bold,
-                  color: AppColors.textPrimary,
-                ),
+                style: AppTextStyles.displayTitle,
               ),
-
-              const SizedBox(height: 2),
-
+              const SizedBox(height: AppSpacing.xxs),
               Text(
                 userName,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
-                  fontSize: 15,
-                  color: AppColors.textPrimary,
-                ),
+                style: AppTextStyles.body.copyWith(fontSize: 15),
               ),
             ],
           ),
@@ -55,12 +44,12 @@ class HomeHeader extends StatelessWidget {
         // Profile icon
         InkWell(
           onTap: onProfileTap,
-          borderRadius: BorderRadius.circular(30),
+          borderRadius: BorderRadius.circular(AppRadius.pill),
           child: Container(
             height: 42,
             width: 42,
-            decoration: BoxDecoration(
-              color: AppColors.primary.withValues(alpha: 0.10),
+            decoration: const BoxDecoration(
+              color: AppColors.primaryTint,
               shape: BoxShape.circle,
             ),
             child: const Icon(
