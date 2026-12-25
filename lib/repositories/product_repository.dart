@@ -10,6 +10,8 @@ abstract interface class ProductRepository {
 }
 
 /// Temporary in-memory repository used until the backend API is connected.
+/// All temporary URLs use clean, light/white-background studio photography.
+/// Replace with API responses later inside an `ApiProductRepository` class.
 class MockProductRepository implements ProductRepository {
   const MockProductRepository();
 
@@ -19,21 +21,22 @@ class MockProductRepository implements ProductRepository {
       name: 'Organic Broccoli',
       price: 2.99,
       discountPercentage: 30,
-      assetPath: 'assets/images/broccoli.png',
+      imageUrl:
+          'https://images.unsplash.com/photo-1459411621453-7b03977f4bfc?w=500&auto=format&fit=crop&q=80',
     ),
     Product(
       id: '102',
       name: 'Almond Milk',
       price: 3.49,
       discountPercentage: 20,
-      assetPath: 'assets/images/almond_milk.png',
+      imageUrl: 'https://pngimg.com/uploads/milk/milk_PNG12709.png',
     ),
     Product(
       id: '103',
       name: 'Fresh Apples',
       price: 4.99,
       discountPercentage: 40,
-      assetPath: 'assets/images/apple.png',
+      imageUrl: 'https://pngimg.com/uploads/apple/apple_PNG12509.png',
     ),
   ];
 
@@ -42,16 +45,21 @@ class MockProductRepository implements ProductRepository {
       id: '201',
       name: 'Heirloom Tomatoes',
       price: 3.99,
+      imageUrl: 'https://pngimg.com/uploads/tomato/tomato_PNG12518.png',
     ),
     Product(
       id: '202',
       name: 'Kale & Spinach',
       price: 2.49,
+      imageUrl:
+          'https://images.unsplash.com/photo-1576045057995-568f588f82fb?w=500&auto=format&fit=crop&q=80',
     ),
     Product(
       id: '203',
       name: 'Raw Honey',
       price: 5.99,
+      imageUrl:
+          'https://plus.unsplash.com/premium_photo-1664273586932-ab870d61f7e9?w=500&auto=format&fit=crop&q=80',
     ),
   ];
 
