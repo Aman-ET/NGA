@@ -69,10 +69,10 @@ class ProductCarouselSection extends StatelessWidget {
   }
 
   Widget _buildBody() {
-    if (isLoading) {
+    if (isLoading && products.isEmpty) {
       return const Center(child: CircularProgressIndicator());
     }
-    if (errorMessage != null) {
+    if (errorMessage != null && products.isEmpty) {
       return Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,
