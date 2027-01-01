@@ -1,6 +1,7 @@
 import 'dart:collection';
 
 import 'package:flutter/foundation.dart';
+import 'package:nga/core/constants/app_strings.dart';
 import 'package:nga/models/product.dart';
 import 'package:nga/repositories/product_repository.dart';
 
@@ -56,7 +57,7 @@ class HomeViewModel extends ChangeNotifier {
       _farmProducts = results[1];
     } catch (error, stackTrace) {
       debugPrint('HomeViewModel.loadHomeData failed: $error\n$stackTrace');
-      _errorMessage = 'Could not load products. Please try again.';
+      _errorMessage = AppStrings.productsLoadError;
     } finally {
       _isLoading = false;
       _safeNotify();

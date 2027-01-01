@@ -10,6 +10,7 @@ class AppTheme {
 
   static ThemeData get lightTheme {
     return ThemeData(
+      fontFamily: AppFontFamily.primary,
       useMaterial3: true,
       scaffoldBackgroundColor: AppColors.background,
       colorScheme: ColorScheme.fromSeed(
@@ -41,7 +42,7 @@ class AppTheme {
       inputDecorationTheme: const InputDecorationTheme(
         filled: true,
         fillColor: AppColors.white,
-        hintStyle: TextStyle(color: AppColors.hintText),
+        hintStyle: AppTextStyles.hint,
         border: OutlineInputBorder(
           borderRadius: AppRadius.fieldBorder,
           borderSide: BorderSide(color: AppColors.border),

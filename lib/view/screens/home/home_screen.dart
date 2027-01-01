@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:nga/core/constants/app_strings.dart';
 import 'package:nga/core/theme/app_colors.dart';
 import 'package:nga/core/theme/app_spacing.dart';
 import 'package:nga/core/theme/app_text_styles.dart';
@@ -33,7 +34,7 @@ class HomeScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 HomeHeader(
-                  userName: 'Cameron Williamson',
+                  userName: AppStrings.defaultUserName,
                   onProfileTap: () {
                     debugPrint('Profile tapped');
                   },
@@ -42,12 +43,12 @@ class HomeScreen extends StatelessWidget {
 
                 // Best Deals — powered by HomeViewModel + reusable carousel
                 ProductCarouselSection(
-                  title: 'Best Deals',
+                  title: AppStrings.bestDealsTitle,
                   trailingTitleWidget: const Text(
-                    '🔥',
-                    style: TextStyle(fontSize: 18),
+                    AppStrings.bestDealsEmoji,
+                    style: AppTextStyles.sectionEmoji,
                   ),
-                  actionText: 'View all',
+                  actionText: AppStrings.viewAll,
                   products: viewModel.bestDeals,
                   quantities: viewModel.quantities,
                   priceFormatter: CurrencyFormatter.format,
@@ -67,12 +68,12 @@ class HomeScreen extends StatelessWidget {
 
                 // Fresh from Farm — exact same reusable carousel, different config
                 ProductCarouselSection(
-                  title: 'Fresh from Farm',
+                  title: AppStrings.freshFromFarmTitle,
                   trailingTitleWidget: const Text(
-                    '💗',
-                    style: TextStyle(fontSize: 18),
+                    AppStrings.freshFromFarmEmoji,
+                    style: AppTextStyles.sectionEmoji,
                   ),
-                  actionText: 'More',
+                  actionText: AppStrings.more,
                   products: viewModel.farmProducts,
                   quantities: viewModel.quantities,
                   priceFormatter: CurrencyFormatter.format,

@@ -25,6 +25,7 @@ class ProductCard extends StatelessWidget {
   final int? maxQuantity;
   final double width;
   final double? height;
+  final AlignmentGeometry imageAlignment;
   final CrossAxisAlignment contentAlignment;
   final TextAlign textAlign;
   final TextStyle? priceStyle;
@@ -44,6 +45,7 @@ class ProductCard extends StatelessWidget {
     this.maxQuantity,
     this.width = AppSizes.productCardWidth,
     this.height,
+    this.imageAlignment = AppDefaults.productImageAlignment,
     this.contentAlignment = CrossAxisAlignment.start,
     this.textAlign = TextAlign.start,
     this.priceStyle,
@@ -98,6 +100,8 @@ class ProductCard extends StatelessWidget {
                   assetPath: assetPath,
                   height: AppSizes.productImageHeight,
                   width: double.infinity,
+                  alignment: imageAlignment,
+                  borderRadius: AppRadius.badgeBorder,
                   fallbackIcon: Icons.eco,
                   fallbackColor: AppColors.primary,
                 ),

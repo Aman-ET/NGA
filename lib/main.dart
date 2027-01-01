@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:nga/core/theme/app_theme.dart';
 import 'package:nga/repositories/product_repository.dart';
-import 'package:nga/view/screens/home/home_screen.dart';
+import 'package:nga/view/screens/main/main_shell_screen.dart';
 import 'package:nga/viewmodels/home_viewmodel.dart';
+import 'package:nga/viewmodels/main_shell_viewmodel.dart';
 import 'package:provider/provider.dart';
 
 void main() {
@@ -21,6 +22,9 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
+        ChangeNotifierProvider<MainShellViewModel>(
+          create: (_) => MainShellViewModel(),
+        ),
         ChangeNotifierProvider<HomeViewModel>(
           create: (_) =>
               HomeViewModel(repository: productRepository)..loadHomeData(),
@@ -29,7 +33,7 @@ class MyApp extends StatelessWidget {
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
         theme: AppTheme.lightTheme,
-        home: const HomeScreen(),
+        home: const MainShellScreen(),
       ),
     );
   }

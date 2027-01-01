@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:nga/core/theme/app_text_styles.dart';
 
 class CustomButton extends StatelessWidget {
 
@@ -143,9 +144,7 @@ class CustomButton extends StatelessWidget {
                     text,
                     style:
                         textStyle ??
-                        TextStyle(
-                          color: textColor,
-                        ),
+                        AppTextStyles.button.copyWith(color: textColor),
                   ),
                   if(suffixIcon !=null)
                     const SizedBox(width: 8),

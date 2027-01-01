@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:nga/core/constants/app_strings.dart';
 import 'package:nga/core/theme/app_colors.dart';
+import 'package:nga/core/theme/app_text_styles.dart';
 import 'package:nga/view/widgets/custombutton.dart';
 import 'package:nga/view/widgets/customtextfield.dart';
 
@@ -73,30 +75,22 @@ class _LoginScreenState
                   //Logo
 
                   const Text(
-                    'NGA',
-                    style: TextStyle(
-                      fontSize: 32,
-                      fontWeight: FontWeight.bold,
-                    ),
+                    AppStrings.appName,
+                    style: AppTextStyles.brandLogo,
                   ),
 
                   const SizedBox(height: 40,),
 
                   const Text(
-                    'Welcome Back',
-                    style: TextStyle(
-                      fontSize: 30,
-                      fontWeight: FontWeight.bold,
-                    ),
+                    AppStrings.welcomeBack,
+                    style: AppTextStyles.displayTitle,
                   ),
 
                   const SizedBox(height: 12,),
 
                   const Text(
-                    'Login to Continue',
-                    style: TextStyle(
-                      fontSize: 18,
-                    ),
+                    AppStrings.loginToContinue,
+                    style: AppTextStyles.authSubtitle,
                   ),
 
                   const SizedBox(height: 40,),
@@ -105,7 +99,7 @@ class _LoginScreenState
 
                   CustomTextField(
                     controller: mobileController,
-                    hintText: 'Mobile Number',
+                    hintText: AppStrings.mobileNumberHint,
                     prefixIcon: Icons.phone,
                     keyboardType: TextInputType.phone,
 
@@ -113,11 +107,11 @@ class _LoginScreenState
                     (value){
 
                       if(value == null || value.isEmpty){
-                        return 'Enter mobile number';
+                        return AppStrings.mobileNumberEmptyError;
                       }
 
                       if(value.length !=10){
-                        return 'Enter valid mobile number';
+                        return AppStrings.mobileNumberInvalidError;
                       }
 
                       return null;
@@ -130,13 +124,13 @@ class _LoginScreenState
 
                   CustomTextField(
                     controller: passwordController,
-                    hintText: 'Password',
+                    hintText: AppStrings.passwordHint,
                     obscureText: true,
                     prefixIcon: Icons.lock,
 
                     validator:(value){
                       if(value == null || value.isEmpty){
-                        return 'Enter password';
+                        return AppStrings.passwordEmptyError;
                       }
                       return null;
                     },
@@ -149,15 +143,14 @@ class _LoginScreenState
 
                     child: TextButton(
                         onPressed: () {},
-                        child: const Text('Forget PassWord?',
-                        ),
+                        child: const Text(AppStrings.forgotPassword),
                     ),
                   ),
 
                   const SizedBox(height: 20,),
 
                   CustomButton(
-                      text: 'Login',
+                      text: AppStrings.loginButton,
                       onPressed: login,
                       backgroundColor: AppColors.primary,
                       textColor: AppColors.white,
@@ -182,7 +175,7 @@ class _LoginScreenState
                               horizontal: 10,
                             ),
                         child: const Text(
-                          'OR',
+                          AppStrings.orSeparator,
                         ),
                       ),
                       const Expanded(
@@ -196,10 +189,10 @@ class _LoginScreenState
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      const Text('New User?',),
+                      const Text(AppStrings.newUserPrompt),
                       TextButton(onPressed: (){},
                           child: const Text(
-                            'Create Account',
+                            AppStrings.createAccount,
                           ),
                       ),
                     ],

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:nga/core/constants/app_strings.dart';
 import 'package:nga/core/theme/app_colors.dart';
 import 'package:nga/core/theme/app_spacing.dart';
 import 'package:nga/core/theme/app_text_styles.dart';
@@ -27,7 +28,7 @@ class HomeHeader extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const Text(
-                'Welcome Back',
+                AppStrings.welcomeBack,
                 style: AppTextStyles.displayTitle,
               ),
               const SizedBox(height: AppSpacing.xxs),
@@ -35,7 +36,7 @@ class HomeHeader extends StatelessWidget {
                 userName,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: AppTextStyles.body.copyWith(fontSize: 15),
+                style: AppTextStyles.subtitle,
               ),
             ],
           ),

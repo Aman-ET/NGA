@@ -52,4 +52,16 @@ class AppSizes {
   static const double stepperButtonSize = 30;
   static const double stepperIconSize = 16;
   static const double actionIconSize = 14;
+  static const double bottomNavHeight = 62;
+  static const double bottomNavIconSize = 24;
+  static const double placeholderIconSize = 48;
+}
+
+/// Global layout defaults that can be switched in one place.
+class AppDefaults {
+  AppDefaults._();
+
+  /// Change to [Alignment.centerLeft] or [Alignment.centerRight] to align
+  /// all product card images globally without editing every screen.
+  static const AlignmentGeometry productImageAlignment = Alignment.center;
 }

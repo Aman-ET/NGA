@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:nga/core/constants/app_strings.dart';
 import 'package:nga/core/theme/app_spacing.dart';
 import 'package:nga/core/theme/app_text_styles.dart';
 import 'package:nga/models/product.dart';
@@ -17,6 +18,7 @@ class ProductCarouselSection extends StatelessWidget {
   final Map<String, int> quantities;
   final String Function(double price) priceFormatter;
   final double carouselHeight;
+  final AlignmentGeometry imageAlignment;
   final bool showDiscountBadge;
   final bool centerContent;
   final TextStyle? priceStyle;
@@ -34,16 +36,17 @@ class ProductCarouselSection extends StatelessWidget {
     required this.quantities,
     required this.priceFormatter,
     this.trailingTitleWidget,
-    this.actionText = 'View all',
+    this.actionText = AppStrings.viewAll,
     this.onActionTap,
     this.carouselHeight = AppSizes.dealCarouselHeight,
+    this.imageAlignment = AppDefaults.productImageAlignment,
     this.showDiscountBadge = true,
     this.centerContent = false,
     this.priceStyle,
     this.isLoading = false,
     this.errorMessage,
     this.onRetry,
-    this.emptyMessage = 'No items available',
+    this.emptyMessage = AppStrings.noItemsAvailable,
     this.onQuantityChanged,
     this.onProductTap,
   });
@@ -80,7 +83,10 @@ class ProductCarouselSection extends StatelessWidget {
             Text(errorMessage!, style: AppTextStyles.caption),
             if (onRetry != null) ...[
               const SizedBox(height: AppSpacing.xs),
-              TextButton(onPressed: onRetry, child: const Text('Retry')),
+              TextButton(
+                onPressed: onRetry,
+                child: const Text(AppStrings.retry),
+              ),
             ],
           ],
         ),
@@ -104,6 +110,7 @@ class ProductCarouselSection extends StatelessWidget {
           assetPath: product.assetPath,
           quantity: quantities[product.id] ?? 0,
           height: carouselHeight,
+          imageAlignment: imageAlignment,
           contentAlignment: centerContent
               ? CrossAxisAlignment.center
               : CrossAxisAlignment.start,

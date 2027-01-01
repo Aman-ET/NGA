@@ -9,6 +9,9 @@ import 'package:nga/core/theme/app_spacing.dart';
 /// 2. Non-empty [assetPath] -> [Image.asset] with error fallback.
 /// 3. Neither provided -> [fallbackIcon].
 ///
+/// Automatically computes `cacheWidth` / `cacheHeight` from the device pixel
+/// ratio so oversized remote images don't bloat memory or jank the UI thread.
+///
 /// When adopting `cached_network_image`, update only this file and every
 /// screen in the app benefits automatically.
 class AppImage extends StatelessWidget {
@@ -17,6 +20,7 @@ class AppImage extends StatelessWidget {
   final double? width;
   final double? height;
   final BoxFit fit;
+  final AlignmentGeometry alignment;
   final BorderRadius? borderRadius;
   final IconData fallbackIcon;
   final double fallbackIconSize;
@@ -30,6 +34,7 @@ class AppImage extends StatelessWidget {
     this.width,
     this.height,
     this.fit = BoxFit.contain,
+    this.alignment = Alignment.center,
     this.borderRadius,
     this.fallbackIcon = Icons.eco_outlined,
     this.fallbackIconSize = AppSizes.fallbackIconSize,
@@ -37,10 +42,20 @@ class AppImage extends StatelessWidget {
     this.backgroundColor,
   });
 
+  int? _toCacheDimension(double? logicalSize, double devicePixelRatio) {
+    if (logicalSize == null || !logicalSize.isFinite || logicalSize <= 0) {
+      return null;
+    }
+    return (logicalSize * devicePixelRatio).round();
+  }
+
   @override
   Widget build(BuildContext context) {
     final trimmedUrl = imageUrl?.trim();
     final trimmedAsset = assetPath?.trim();
+    final devicePixelRatio = MediaQuery.devicePixelRatioOf(context);
+    final cacheWidth = _toCacheDimension(width, devicePixelRatio);
+    final cacheHeight = _toCacheDimension(height, devicePixelRatio);
 
     final Widget content;
     if (trimmedUrl != null && trimmedUrl.isNotEmpty) {
@@ -49,11 +64,15 @@ class AppImage extends StatelessWidget {
         width: width,
         height: height,
         fit: fit,
+        alignment: alignment,
+        cacheWidth: cacheWidth,
+        cacheHeight: cacheHeight,
         loadingBuilder: (context, image, loadingProgress) {
           if (loadingProgress == null) return image;
           return _PlaceholderBox(
             width: width,
             height: height,
+            alignment: alignment,
             backgroundColor: backgroundColor ?? AppColors.imagePlaceholder,
             child: const SizedBox(
               width: AppSizes.loadingIndicatorSize,
@@ -73,6 +92,9 @@ class AppImage extends StatelessWidget {
         width: width,
         height: height,
         fit: fit,
+        alignment: alignment,
+        cacheWidth: cacheWidth,
+        cacheHeight: cacheHeight,
         errorBuilder: (_, _, _) => _buildFallback(),
       );
     } else {
@@ -89,6 +111,7 @@ class AppImage extends StatelessWidget {
     return _PlaceholderBox(
       width: width,
       height: height,
+      alignment: alignment,
       backgroundColor: backgroundColor ?? AppColors.transparent,
       child: Icon(
         fallbackIcon,
@@ -102,12 +125,14 @@ class AppImage extends StatelessWidget {
 class _PlaceholderBox extends StatelessWidget {
   final double? width;
   final double? height;
+  final AlignmentGeometry alignment;
   final Color backgroundColor;
   final Widget child;
 
   const _PlaceholderBox({
     this.width,
     this.height,
+    required this.alignment,
     required this.backgroundColor,
     required this.child,
   });
@@ -118,7 +143,7 @@ class _PlaceholderBox extends StatelessWidget {
       width: width,
       height: height,
       color: backgroundColor,
-      alignment: Alignment.center,
+      alignment: alignment,
       child: child,
     );
   }

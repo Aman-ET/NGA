@@ -24,6 +24,7 @@ class AppColors {
   static const Color border = Color(0xFFE0E0E0);
   static const Color focusedBorder = primary;
   static const Color disabledIcon = Color(0xFFBDBDBD);
+  static const Color navInactive = Color(0xFF8A94A6);
 
   // Badges & Tints
   static const Color badgeBackground = Color(0x1FFF9800); // secondary @ ~12%
