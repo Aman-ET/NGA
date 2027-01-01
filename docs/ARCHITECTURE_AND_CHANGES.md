@@ -212,7 +212,18 @@ Goal: zero duplicate inline `TextStyle(`, `fontSize:`, or `fontWeight:` definiti
 
 ---
 
-## 7. How to Reuse & Extend
+## 7. Changes Made in Step 5 (Independent Parallel Async Loading)
+
+| File | Action | What Changed & Why |
+| :--- | :--- | :--- |
+| `lib/core/utils/async_state.dart` | Created | Reusable immutable `AsyncSectionState<T>` (`items`, `isLoading`, `errorMessage`, `.loading()`, `.data()`, `.error()`). Preserves existing items during refresh/error and avoids duplicating state flags across future ViewModels. |
+| `lib/viewmodels/home_viewmodel.dart` | Updated | Split `loadBestDeals()` and `loadFarmProducts()` so both fire in parallel (`Future.wait`), faster sections render immediately without waiting for slower ones, and failures stay isolated per section with independent retry. |
+| `lib/view/screens/home/home_screen.dart` | Updated | Wired each `ProductCarouselSection` to its own `isLoading`, `errorMessage`, and `onRetry` callback (`loadBestDeals` / `loadFarmProducts`). |
+| `test/viewmodels/home_viewmodel_test.dart` | Updated | Added unit tests for `AsyncSectionState`, faster-section-first parallel loading, fault isolation when one API fails, and per-section retry recovery. |
+
+---
+
+## 8. How to Reuse & Extend
 
 ### Add a New Product (Zero UI Changes)
 Add a `Product` entry to `MockProductRepository` (or return it from your future `ApiProductRepository`) with either `imageUrl` or `assetPath`. `HomeViewModel` and `ProductCarouselSection` render it automatically.
@@ -240,7 +251,7 @@ ProductCard(
 
 ---
 
-## 8. Next Steps (Step 5+)
+## 9. Next Steps (Step 6+)
 1. Build remaining Home screen sections as separate reusable components: Location Bar, Search Bar, Store/Farmer Toggle, Promo Banner, Quick Filter Chips, and Popular Categories 2×2 Grid.
 2. Add routing/navigation connecting `LoginScreen` ↔ `MainShellScreen` and an `AuthViewModel`.
 3. Add `<uses-permission android:name="android.permission.INTERNET"/>` to `android/app/src/main/AndroidManifest.xml` before building a release APK.

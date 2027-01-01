@@ -11,9 +11,8 @@ import 'package:provider/provider.dart';
 
 /// Pure MVVM View for the Home screen.
 ///
-/// Contains zero hardcoded product data, zero local `setState`, and zero
-/// formatting logic — everything flows from [HomeViewModel] and reusable
-/// components under `lib/view/components/common/`.
+/// Each section observes its own independent async loading, error, and retry
+/// state from [HomeViewModel] so one failing request never blocks another.
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
@@ -41,7 +40,7 @@ class HomeScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: AppSpacing.xl),
 
-                // Best Deals — powered by HomeViewModel + reusable carousel
+                // Best Deals — independent async state & retry
                 ProductCarouselSection(
                   title: AppStrings.bestDealsTitle,
                   trailingTitleWidget: const Text(
@@ -56,9 +55,9 @@ class HomeScreen extends StatelessWidget {
                   showDiscountBadge: true,
                   centerContent: false,
                   priceStyle: AppTextStyles.pricePrimary,
-                  isLoading: viewModel.isLoading,
-                  errorMessage: viewModel.errorMessage,
-                  onRetry: viewModel.retry,
+                  isLoading: viewModel.isBestDealsLoading,
+                  errorMessage: viewModel.bestDealsError,
+                  onRetry: viewModel.loadBestDeals,
                   onActionTap: () => debugPrint('Best Deals View all tapped'),
                   onProductTap: (product) =>
                       debugPrint('Product tapped: ${product.name}'),
@@ -66,7 +65,7 @@ class HomeScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: AppSpacing.xl),
 
-                // Fresh from Farm — exact same reusable carousel, different config
+                // Fresh from Farm — independent async state & retry
                 ProductCarouselSection(
                   title: AppStrings.freshFromFarmTitle,
                   trailingTitleWidget: const Text(
@@ -81,9 +80,9 @@ class HomeScreen extends StatelessWidget {
                   showDiscountBadge: false,
                   centerContent: true,
                   priceStyle: AppTextStyles.priceMuted,
-                  isLoading: viewModel.isLoading,
-                  errorMessage: viewModel.errorMessage,
-                  onRetry: viewModel.retry,
+                  isLoading: viewModel.isFarmProductsLoading,
+                  errorMessage: viewModel.farmProductsError,
+                  onRetry: viewModel.loadFarmProducts,
                   onActionTap: () => debugPrint('Fresh from Farm More tapped'),
                   onProductTap: (product) =>
                       debugPrint('Farm product tapped: ${product.name}'),

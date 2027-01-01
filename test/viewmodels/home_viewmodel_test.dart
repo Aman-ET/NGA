@@ -1,28 +1,36 @@
+import 'dart:async';
+
 import 'package:flutter_test/flutter_test.dart';
+import 'package:nga/core/utils/async_state.dart';
 import 'package:nga/models/product.dart';
 import 'package:nga/repositories/product_repository.dart';
 import 'package:nga/viewmodels/home_viewmodel.dart';
 
 class _FakeProductRepository implements ProductRepository {
-  bool shouldThrow;
+  bool throwFarm;
   final List<Product> deals;
   final List<Product> farm;
+  Completer<List<Product>>? dealsCompleter;
+  Completer<List<Product>>? farmCompleter;
 
   _FakeProductRepository({
-    this.shouldThrow = false,
+    this.throwFarm = false,
     this.deals = const [],
     this.farm = const [],
+    this.dealsCompleter,
+    this.farmCompleter,
   });
 
   @override
   Future<List<Product>> getBestDeals() async {
-    if (shouldThrow) throw Exception('Network error');
+    if (dealsCompleter != null) return dealsCompleter!.future;
     return deals;
   }
 
   @override
   Future<List<Product>> getFarmProducts() async {
-    if (shouldThrow) throw Exception('Network error');
+    if (farmCompleter != null) return farmCompleter!.future;
+    if (throwFarm) throw Exception('Farm error');
     return farm;
   }
 
@@ -43,46 +51,84 @@ void main() {
     price: 3.99,
   );
 
+  group('AsyncSectionState Tests', () {
+    test('loading and error preserve existing items; data clears error', () {
+      const initial = AsyncSectionState<Product>();
+      final loaded = initial.data(const [sampleDeal]);
+      expect(loaded.items, [sampleDeal]);
+      expect(loaded.isLoading, isFalse);
+      expect(loaded.errorMessage, isNull);
+
+      final refreshing = loaded.loading();
+      expect(refreshing.items, [sampleDeal]);
+      expect(refreshing.isLoading, isTrue);
+
+      final failed = refreshing.error('Boom');
+      expect(failed.items, [sampleDeal]);
+      expect(failed.isLoading, isFalse);
+      expect(failed.errorMessage, 'Boom');
+    });
+  });
+
   group('HomeViewModel Tests', () {
-    test('loadHomeData populates bestDeals and farmProducts', () async {
+    test('loadHomeData renders faster section before slower section completes',
+        () async {
+      final dealsCompleter = Completer<List<Product>>();
+      final farmCompleter = Completer<List<Product>>();
       final vm = HomeViewModel(
         repository: _FakeProductRepository(
-          deals: const [sampleDeal],
-          farm: const [sampleFarm],
+          dealsCompleter: dealsCompleter,
+          farmCompleter: farmCompleter,
         ),
       );
 
-      await vm.loadHomeData();
+      final future = vm.loadHomeData();
+      expect(vm.isBestDealsLoading, isTrue);
+      expect(vm.isFarmProductsLoading, isTrue);
 
-      expect(vm.isLoading, isFalse);
-      expect(vm.errorMessage, isNull);
+      // Deals finishes first — available immediately while Farm is still loading
+      dealsCompleter.complete(const [sampleDeal]);
+      await Future<void>.delayed(Duration.zero);
+      expect(vm.isBestDealsLoading, isFalse);
       expect(vm.bestDeals, [sampleDeal]);
+      expect(vm.isFarmProductsLoading, isTrue);
+
+      farmCompleter.complete(const [sampleFarm]);
+      await future;
+      expect(vm.isFarmProductsLoading, isFalse);
       expect(vm.farmProducts, [sampleFarm]);
     });
 
-    test('loadHomeData sets errorMessage on failure and recovers on retry',
+    test('Failure in one section does not block the other and retries cleanly',
         () async {
       final repo = _FakeProductRepository(
-        shouldThrow: true,
+        throwFarm: true,
         deals: const [sampleDeal],
         farm: const [sampleFarm],
       );
       final vm = HomeViewModel(repository: repo);
 
       await vm.loadHomeData();
-      expect(vm.isLoading, isFalse);
-      expect(vm.errorMessage, isNotNull);
-      expect(vm.bestDeals, isEmpty);
 
-      repo.shouldThrow = false;
-      await vm.retry();
-      expect(vm.errorMessage, isNull);
+      // Best Deals succeeded even though Farm failed
       expect(vm.bestDeals, [sampleDeal]);
+      expect(vm.bestDealsError, isNull);
+      expect(vm.isBestDealsLoading, isFalse);
+
+      // Only Farm shows error
+      expect(vm.farmProducts, isEmpty);
+      expect(vm.farmProductsError, isNotNull);
+      expect(vm.isFarmProductsLoading, isFalse);
+
+      // Retry only Farm section
+      repo.throwFarm = false;
+      await vm.loadFarmProducts();
+      expect(vm.farmProductsError, isNull);
       expect(vm.farmProducts, [sampleFarm]);
     });
 
     test('updateQuantity clamps negatives, removes zeros, and totals cart',
-        () async {
+        () {
       final vm = HomeViewModel(repository: _FakeProductRepository());
       int notifyCount = 0;
       vm.addListener(() => notifyCount++);
